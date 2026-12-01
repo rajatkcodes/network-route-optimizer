@@ -1,0 +1,20 @@
+[MASTER]
+load-plugins=pylint_django
+django-settings-module=route_optimizer_service.settings
+ignore=migrations
+jobs=0
+
+[MESSAGES CONTROL]
+disable=
+    missing-module-docstring,
+    missing-class-docstring,
+    missing-function-docstring,
+    too-few-public-methods,
+    too-many-ancestors,
+    too-many-positional-arguments,
+
+[DESIGN]
+max-args=7
+
+[FORMAT]
+max-line-length=110

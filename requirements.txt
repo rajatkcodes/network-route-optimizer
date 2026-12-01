@@ -1,0 +1,17 @@
+# Runtime
+Django==5.1.4
+djangorestframework==3.15.2
+django-model-utils==5.0.0
+pymongo==4.10.1
+PyMySQL==1.1.1
+gunicorn==23.0.0
+
+# Test / quality (run inside the same image: `make test`, `make lint`, `make security`)
+pytest==8.3.4
+pytest-django==4.9.0
+pytest-cov==6.0.0
+factory-boy==3.3.1
+hypothesis==6.122.3
+pylint==3.3.2
+pylint-django==2.6.1
+bandit==1.8.0

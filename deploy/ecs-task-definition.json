@@ -1,0 +1,37 @@
+{
+  "family": "route-service",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/route-service-execution",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/route-service-task",
+  "containerDefinitions": [
+    {
+      "name": "route-service",
+      "image": "REPLACED_BY_CI",
+      "essential": true,
+      "portMappings": [{"containerPort": 8000, "protocol": "tcp"}],
+      "environment": [
+        {"name": "SQL_DATABASE_NAME", "value": "routes"},
+        {"name": "MONGO_DB_NAME", "value": "routes"},
+        {"name": "DJANGO_ALLOWED_HOSTS", "value": "*"}
+      ],
+      "secrets": [
+        {"name": "DJANGO_SECRET_KEY", "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:route-service/django-secret"},
+        {"name": "SQL_DATABASE_HOST", "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:route-service/rds:host::"},
+        {"name": "SQL_DATABASE_USER", "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:route-service/rds:username::"},
+        {"name": "SQL_DATABASE_PASSWORD", "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:route-service/rds:password::"},
+        {"name": "MONGO_URI", "valueFrom": "arn:aws:secretsmanager:REGION:ACCOUNT_ID:secret:route-service/documentdb-uri"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/route-service",
+          "awslogs-region": "REGION",
+          "awslogs-stream-prefix": "api"
+        }
+      }
+    }
+  ]
+}
